@@ -52,6 +52,12 @@ jobs:
           GOOGLE_CLOUD_API_KEY: ${{ secrets.GOOGLE_CLOUD_API_KEY }}
           RECAPTCHA_SITE_KEY: ${{ secrets.RECAPTCHA_SITE_KEY }}
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          CORS_ALLOWED_ORIGINS: ${{ vars.CORS_ALLOWED_ORIGINS }}
+          BACKEND_PUBLIC_URL: ${{ vars.BACKEND_PUBLIC_URL }}
+          FRONTEND_URL: ${{ vars.FRONTEND_URL }}
+          ECPAY_MERCHANT_ID: ${{ secrets.ECPAY_MERCHANT_ID }}
+          ECPAY_HASH_KEY: ${{ secrets.ECPAY_HASH_KEY }}
+          ECPAY_HASH_IV: ${{ secrets.ECPAY_HASH_IV }}
         run: mvn clean package
 
         # =================  Docker =================
