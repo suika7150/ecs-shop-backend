@@ -13,6 +13,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.beans.factory.annotation.Value;
 
 import com.shop.ecs.filter.JwtAuthenticationFilter;
 
@@ -22,6 +23,9 @@ public class SecurityConfig {
 
         @Autowired
         private JwtAuthenticationFilter jwtAuthenticationFilter;
+
+        @Value("${app.cors.allowed-origins}")
+        private List<String> allowedOrigins;
 
         @Bean
         PasswordEncoder passwordEncoder() {
@@ -94,13 +98,8 @@ public class SecurityConfig {
         @Bean
         CorsConfigurationSource corsConfigurationSource() {
                 CorsConfiguration config = new CorsConfiguration();
-                // 跨域允許清單，指定區網前端 URL
-                config.setAllowedOriginPatterns(
-                                List.of("http://localhost", // Nginx
-                                                "http://localhost:5173", // 本地
-                                                "http://192.168.1.152:5173", // 本地
-                                                "https://palladous-upmost-margaretta.ngrok-free.dev" // ngrok
-                                ));
+                // CORS允許清單
+                config.setAllowedOriginPatterns(allowedOrigins);
                 config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
                 config.setAllowedHeaders(List.of("*"));
                 config.setAllowCredentials(true);
